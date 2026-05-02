@@ -179,15 +179,15 @@ function renderDia(numero, direction = 'right') {
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
     </button>` : ''}
 
-    <div class="h-dvh flex flex-col px-14 md:px-20 py-6 max-w-2xl mx-auto overflow-hidden ${slideClass}">
-      <header class="flex items-center mb-4 shrink-0">
+    <div class="min-h-dvh px-14 md:px-20 py-6 max-w-2xl mx-auto ${slideClass}">
+      <header class="flex items-center mb-4">
         <button id="voltar" class="text-muted-foreground hover:text-foreground text-base flex items-center gap-1.5 cursor-pointer transition-colors">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           Home
         </button>
       </header>
 
-      <div class="flex-1 overflow-y-auto min-h-0 scroll-smooth">
+      <div>
         <div class="mb-5">
           <div class="flex items-center gap-2 mb-1">
             <p class="text-primary font-mono text-sm uppercase tracking-widest">Dia ${numero}</p>
@@ -265,7 +265,7 @@ function renderDia(numero, direction = 'right') {
 
   // Swipe
   let touchStartX = 0
-  const container = app.querySelector('.overflow-y-auto')
+  const container = app
   container.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX }, { passive: true })
   container.addEventListener('touchend', (e) => {
     const diff = e.changedTouches[0].clientX - touchStartX
