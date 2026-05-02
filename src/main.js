@@ -87,14 +87,7 @@ function showCompletion(dia) {
       </div>
       <h2 class="font-serif text-2xl text-foreground mb-3">${msg.title}</h2>
       <p class="text-foreground/70 text-base leading-relaxed mb-6">${msg.body}</p>
-      ${msg.isFinal ? `
-        <button id="completion-home" class="w-full py-3 rounded-lg text-base font-serif bg-primary text-primary-foreground hover:opacity-90 transition-all cursor-pointer btn-check">Voltar ao início</button>
-      ` : `
-        <div class="space-y-3">
-          ${dia < 21 ? `<button id="completion-next" class="w-full py-3 rounded-lg text-base font-serif bg-primary text-primary-foreground hover:opacity-90 transition-all cursor-pointer btn-check">Dia ${dia + 1}</button>` : ''}
-          <button id="completion-close" class="w-full py-2 rounded-lg text-sm font-serif text-muted-foreground hover:text-foreground transition-all cursor-pointer">Fechar</button>
-        </div>
-      `}
+      <button id="completion-close" class="w-full py-3 rounded-lg text-base font-serif bg-primary text-primary-foreground hover:opacity-90 transition-all cursor-pointer btn-check">Fechar</button>
     </div>
   `
   document.body.appendChild(overlay)
@@ -102,16 +95,7 @@ function showCompletion(dia) {
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) dismissCompletion(overlay)
   })
-  document.getElementById('completion-next')?.addEventListener('click', () => {
-    dismissCompletion(overlay)
-    navDirection = 'right'
-    renderDia(dia + 1, 'right')
-  })
-  document.getElementById('completion-close')?.addEventListener('click', () => dismissCompletion(overlay))
-  document.getElementById('completion-home')?.addEventListener('click', () => {
-    dismissCompletion(overlay)
-    renderHome()
-  })
+  document.getElementById('completion-close').addEventListener('click', () => dismissCompletion(overlay))
 }
 
 function dismissCompletion(overlay) {

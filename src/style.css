@@ -283,15 +283,9 @@
   border-radius: 4px;
 }
 
-/* Nav arrow hover */
+/* Nav arrow */
 .nav-arrow {
-  transition: all 0.2s ease;
-}
-.nav-arrow:hover {
-  transform: translateY(-50%) scale(1.1);
-}
-.nav-arrow:active {
-  transform: translateY(-50%) scale(0.95);
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 /* Day button press */
